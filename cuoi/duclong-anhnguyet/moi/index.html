@@ -1,17 +1,162 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tạo link mời khách · Đức Long & Ánh Nguyệt</title><meta name="robots" content="noindex,nofollow">
-<style>body{font:17px/1.5 system-ui,sans-serif;background:#fbf7ef;color:#3b3226;margin:0;padding:20px}main{max-width:640px;margin:auto}h1{font-size:1.3rem}
-label{display:inline-flex;gap:6px;margin-right:16px}textarea{width:100%;min-height:150px;font:inherit;padding:10px;border:1px solid #d9c49a;border-radius:8px;box-sizing:border-box}
-button{font:inherit;padding:.55em 1.1em;border-radius:20px;border:1px solid #b48a3c;background:#b48a3c;color:#fff;cursor:pointer}button.s{background:#fff;color:#7a5a20}
-ul{list-style:none;padding:0}li{background:#fff;border:1px solid #ead9b8;border-radius:8px;padding:10px;margin:8px 0;display:flex;gap:8px;align-items:center}li div{flex:1;min-width:0}li b{display:block}li small{word-break:break-all;color:#7a6d5a}</style></head>
-<body><main><h1>Tạo link thiệp có tên khách</h1>
-<p><label><input type="radio" name="s" value="" checked> Nhà trai</label><label><input type="radio" name="s" value="nha-gai/"> Nhà gái</label></p>
-<p>Nhập tên khách, mỗi dòng một người:</p><textarea id="t" placeholder="Anh Minh&#10;Cô Lan và gia đình"></textarea>
-<p><button id="g">Tạo link</button> <button class="s" id="all">Sao chép tất cả</button></p><ul id="o"></ul></main>
-<script>const B="https://qakit-vn.github.io/cuoi/duclong-anhnguyet/";let L=[];const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-async function cp(v,b){try{await navigator.clipboard.writeText(v)}catch(e){const a=document.createElement("textarea");a.value=v;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}if(b){const x=b.textContent;b.textContent="Đã chép ✓";setTimeout(()=>b.textContent=x,1200)}}
-function gen(){const s=document.querySelector("[name=s]:checked").value;L=t.value.split("\n").map(x=>x.trim()).filter(Boolean).map(n=>[n,B+s+"?khach="+encodeURIComponent(n)]);
-o.innerHTML=L.map((x,i)=>`<li><div><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div><button class="s" data-i="${i}">Chép</button></li>`).join("");
-o.querySelectorAll("button").forEach(b=>b.onclick=()=>cp(L[b.dataset.i][1],b))}
-g.onclick=gen;document.querySelectorAll("[name=s]").forEach(r=>r.onchange=()=>L.length&&gen());
-all.onclick=()=>{if(!L.length)gen();cp(L.map(x=>x[0]+": "+x[1]).join("\n"),all)}</script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tạo link mời khách · Đức Long &amp; Ánh Nguyệt</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+body{font:17px/1.5 system-ui,sans-serif;background:#fbf7ef;color:#3b3226;margin:0;padding:20px}
+main{max-width:640px;margin:auto}h1{font-size:1.3rem}
+fieldset{border:0;padding:0;margin:18px 0}legend{margin-bottom:6px;font-weight:600}
+label.side{display:inline-flex;align-items:center;gap:6px;margin-right:16px;min-height:44px}
+textarea{width:100%;min-height:150px;font:inherit;padding:10px;border:1px solid #d9c49a;border-radius:8px;box-sizing:border-box;resize:vertical}
+button{font:inherit;padding:.55em 1.1em;min-height:44px;border-radius:20px;border:1px solid #b48a3c;background:#b48a3c;color:#fff;cursor:pointer}
+button.s{background:#fff;color:#7a5a20}button:disabled{opacity:.65;cursor:wait}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #7a5a20;outline-offset:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.hint{font-size:.9rem;color:#7a6d5a;margin:6px 0 10px}
+#status{min-height:1.5em}#status.error{color:#9b2838}
+ul{list-style:none;padding:0}
+li{background:#fff;border:1px solid #ead9b8;border-radius:8px;padding:12px;margin:10px 0;display:flex;gap:12px;align-items:center}
+li div{flex:1;min-width:0}li b{display:block;overflow-wrap:anywhere}
+li a{font-size:.8rem;overflow-wrap:anywhere;color:#7a5a20}li button{flex-shrink:0}
+[hidden]{display:none!important}
+@media(max-width:400px){body{padding:16px}li{gap:8px}li button{padding:.55em .8em}}
+</style>
+</head>
+<body>
+<main>
+ <h1>Tạo link thiệp có tên khách</h1>
+ <form id="guestForm">
+  <fieldset><legend>Chọn thiệp mời</legend>
+   <label class="side"><input type="radio" name="side" value="" checked> Nhà trai</label>
+   <label class="side"><input type="radio" name="side" value="nha-gai/"> Nhà gái</label>
+  </fieldset>
+  <label for="names">Tên khách mời</label>
+  <p class="hint" id="namesHint">Nhập một tên hoặc nhiều tên, mỗi dòng một tên. Tên trùng sẽ được gộp lại.</p>
+  <textarea id="names" aria-describedby="namesHint" placeholder="Anh Minh&#10;Cô Lan và gia đình" spellcheck="false"></textarea>
+  <div class="actions">
+   <button type="submit" id="generate">Tạo link</button>
+   <button type="button" class="s" id="copyAll">Sao chép tất cả</button>
+  </div>
+ </form>
+ <p id="status" role="status" aria-live="polite"></p>
+ <div id="manualCopy" hidden>
+  <label for="copyText">Nội dung cần sao chép</label>
+  <textarea id="copyText" readonly></textarea>
+ </div>
+ <ul id="results" aria-label="Link mời từng khách"></ul>
+</main>
+<script>
+// Resolve the invitation next to moi/, on localhost or either deployed domain.
+const base = new URL('../', location.href);
+const form = document.getElementById('guestForm');
+const names = document.getElementById('names');
+const results = document.getElementById('results');
+const status = document.getElementById('status');
+const manualCopy = document.getElementById('manualCopy');
+const copyText = document.getElementById('copyText');
+const copyAll = document.getElementById('copyAll');
+
+function report(message, error = false) {
+ status.textContent = message;
+ status.classList.toggle('error', error);
+}
+
+function generate() {
+ const side = form.querySelector('[name="side"]:checked').value;
+ const seen = new Set();
+ const links = [];
+ let duplicates = 0;
+ for (const line of names.value.split(/\r\n?|\n/)) {
+  const name = line.normalize('NFC').trim().replace(/\s+/g, ' ');
+  if (!name) continue;
+  const key = name.toLocaleLowerCase('vi');
+  if (seen.has(key)) { duplicates++; continue; }
+  seen.add(key);
+  const url = new URL(side, base);
+  url.search = '';
+  url.hash = '';
+  url.searchParams.set('khach', name);
+  links.push({ name, url: url.href });
+ }
+ const fragment = document.createDocumentFragment();
+ for (const item of links) {
+  const row = document.createElement('li');
+  const details = document.createElement('div');
+  const name = document.createElement('b');
+  name.textContent = item.name;
+  const link = document.createElement('a');
+  link.href = item.url;
+  link.textContent = item.url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 's';
+  button.textContent = 'Chép';
+  button.setAttribute('aria-label', 'Sao chép link của ' + item.name);
+  button.onclick = () => copy(item.url, button);
+  details.append(name, link);
+  row.append(details, button);
+  fragment.append(row);
+ }
+ results.replaceChildren(fragment);
+ manualCopy.hidden = true;
+ report(links.length
+  ? `Đã tạo ${links.length} link${duplicates ? `, bỏ ${duplicates} tên trùng` : ''}.`
+  : 'Vui lòng nhập ít nhất một tên khách.', !links.length);
+ return links;
+}
+
+async function copy(text, button) {
+ if (!text) return;
+ const previousFocus = document.activeElement;
+ const label = button === copyAll ? 'Sao chép tất cả' : 'Chép';
+ let copied = false;
+ button.disabled = true;
+ try {
+  await navigator.clipboard.writeText(text);
+  copied = true;
+ } catch (error) {
+  const temp = document.createElement('textarea');
+  temp.value = text;
+  temp.readOnly = true;
+  temp.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+  document.body.append(temp);
+  temp.focus({ preventScroll: true });
+  temp.select();
+  temp.setSelectionRange(0, temp.value.length);
+  try { copied = document.execCommand('copy'); } catch (fallbackError) {}
+  temp.remove();
+ } finally {
+  button.disabled = false;
+ }
+ if (copied) {
+  manualCopy.hidden = true;
+  previousFocus && previousFocus.focus({ preventScroll: true });
+  button.textContent = 'Đã chép ✓';
+  report('Đã sao chép.');
+  clearTimeout(button.copyTimer);
+  button.copyTimer = setTimeout(() => { button.textContent = label; }, 1400);
+ } else {
+  manualCopy.hidden = false;
+  copyText.value = text;
+  copyText.focus();
+  copyText.select();
+  report('Trình duyệt chưa cho phép sao chép. Hãy sao chép nội dung đã chọn bên dưới.', true);
+ }
+}
+
+form.addEventListener('submit', event => { event.preventDefault(); generate(); });
+form.querySelectorAll('[name="side"]').forEach(radio => {
+ radio.addEventListener('change', () => { if (results.children.length) generate(); });
+});
+copyAll.addEventListener('click', () => {
+ const links = generate();
+ if (links.length) copy(links.map(item => item.name + ': ' + item.url).join('\n'), copyAll);
+});
+</script>
+</body>
+</html>
