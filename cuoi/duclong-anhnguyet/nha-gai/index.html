@@ -927,10 +927,31 @@ function drawW(a){wl.innerHTML=a.map(w=>`<div><b>${esc(w.n)}</b>${w.a?' · <smal
 addEventListener('resize',sizeW);document.fonts&&document.fonts.ready.then(sizeW);
 if(window.ResizeObserver)new ResizeObserver(sizeW).observe(wl);
 function localW(){return JSON.parse(localStorage.getItem(K)||'[]')}
-function renderW(){fetch(WAPI+'?site=dl-an-'+SIDE.side).then(r=>{if(!r.ok)throw 0;return r.json()}).then(drawW).catch(()=>drawW(localW()))}
+function keyW(w){return String(w.n||'').trim()+'\0'+String(w.m||'').trim()}
+let syncingW=false;
+function syncPendingW(serverList){
+ if(syncingW)return Promise.resolve(false);
+ const pending=localW();
+ if(!pending.length)return Promise.resolve(false);
+ syncingW=true;
+ const onServer=new Set((serverList||[]).map(keyW));
+ const remain=[];
+ let changed=false;
+ return pending.reduce((p,w)=>p.then(()=>{
+  if(onServer.has(keyW(w))){changed=true;return}
+  return fetch(WAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:'dl-an-'+SIDE.side,n:String(w.n||'').trim(),a:w.a,m:String(w.m||'').trim()})})
+   .then(r=>{if(!r.ok)throw 0;changed=true;onServer.add(keyW(w))})
+   .catch(()=>{remain.push(w)});
+ }),Promise.resolve()).then(()=>{
+  localStorage.setItem(K,JSON.stringify(remain));
+  syncingW=false;
+  return changed;
+ }).catch(()=>{syncingW=false;return false});
+}
+function renderW(){fetch(WAPI+'?site=dl-an-'+SIDE.side).then(r=>{if(!r.ok)throw 0;return r.json()}).then(list=>{drawW(list);return syncPendingW(list).then(changed=>{if(changed)renderW()})}).catch(()=>drawW(localW()))}
 renderW();
 document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{document.getElementById('wm').value=b.textContent});
-document.getElementById('wf').onsubmit=e=>{e.preventDefault();const w={n:wn.value.trim(),a:wa.value,m:wm.value.trim()};const done=()=>{renderW();wm.value='';document.getElementById('wnote').textContent='Cảm ơn bạn! Cô dâu chú rể đã nhận được tình cảm của bạn ♡';burst()};fetch(WAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({site:'dl-an-'+SIDE.side},w))}).then(r=>{if(!r.ok)throw 0;done()}).catch(()=>{const a=localW();a.unshift(w);localStorage.setItem(K,JSON.stringify(a));drawW(a);wm.value='';document.getElementById('wnote').textContent='Cảm ơn bạn! Cô dâu chú rể đã nhận được tình cảm của bạn ♡';burst()})};
+document.getElementById('wf').onsubmit=e=>{e.preventDefault();const w={n:wn.value.trim(),a:wa.value,m:wm.value.trim()};const done=()=>{renderW();wm.value='';document.getElementById('wnote').textContent='Cảm ơn bạn! Cô dâu chú rể đã nhận được tình cảm của bạn ♡';burst()};fetch(WAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({site:'dl-an-'+SIDE.side},w))}).then(r=>{if(!r.ok)throw 0;done()}).catch(()=>{const a=localW();a.unshift(w);localStorage.setItem(K,JSON.stringify(a));drawW(a);wm.value='';document.getElementById('wnote').textContent='Mạng đang chập chờn, lời chúc đã được lưu và sẽ tự gửi khi bạn mở lại thiệp ♡';burst()})};
 function burst(){for(let i=0;i<24;i++){const q=mk();q.x=W/2+(Math.random()-.5)*80;q.y=H*.6;q.vy=-2-Math.random()*3;q.vx=(Math.random()-.5)*4;P.push(q)}setTimeout(()=>P.splice(N),6000)}
 </script>
 <script>
