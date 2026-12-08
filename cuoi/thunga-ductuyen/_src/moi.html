@@ -145,8 +145,7 @@ async function copy(text, button) {
  }
 }
 
-form.addEventListener('submit', event => { event.preventDefault(); generate(); });
-});
+form.addEventListener('submit', event => { event.preventDefault(); const l = generate(); if (l.length) status.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 copyAll.addEventListener('click', () => {
  const links = generate();
  if (links.length) copy(links.map(item => item.name + ': ' + item.url).join('\n'), copyAll);
