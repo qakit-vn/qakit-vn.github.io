@@ -319,20 +319,23 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,9vw,50px);line-
 #story.out{opacity:0;transition:opacity 1.3s ease;pointer-events:none;animation:none}
 .sc{position:absolute;inset:0;overflow:hidden;opacity:0;contain:strict}
 .sc.live{will-change:opacity}
-.sc .bg{position:absolute;inset:-8%;background-size:cover;background-position:center;background-color:#2a1519;transform:scale(1.1);filter:blur(10px) saturate(1.1)}
+.sc .bg{position:absolute;inset:-8%;background-size:cover;background-position:center;background-color:#2a1519;transform:scale(1.12)}
 .sc .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform;backface-visibility:hidden}
 .sc.live .fg{animation:kb var(--d) ease-out forwards}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.045)}}
-.sc .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,11,14,.6) 0%,rgba(26,11,14,0) 26%,rgba(26,11,14,.06) 48%,rgba(26,11,14,.86) 100%)}
-.sc .cap{position:absolute;left:0;right:0;bottom:calc(11% + env(safe-area-inset-bottom));padding:0 26px;text-align:center}
-.sc .chap{font:500 10.5px var(--sans);letter-spacing:.4em;padding-left:.4em;text-transform:uppercase;color:var(--goldl);margin-bottom:10px}
-.sc .h{font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,12vw,4.4rem);line-height:1.05;text-shadow:0 4px 28px rgba(0,0,0,.55);overflow-wrap:anywhere}
+.sc .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,11,14,.55) 0%,rgba(26,11,14,0) 30%,rgba(26,11,14,.1) 50%,rgba(26,11,14,.82) 100%)}
+.sc.top .shade{background:linear-gradient(180deg,rgba(26,11,14,.8) 0%,rgba(26,11,14,.15) 45%,rgba(26,11,14,0) 70%,rgba(26,11,14,.5) 100%)}
+.sc .cap{position:absolute;left:0;right:0;bottom:calc(12% + env(safe-area-inset-bottom));padding:0 28px;text-align:center;z-index:2}
+.sc.top .cap{bottom:auto;top:15%}
+.sc .chap{font:600 .7rem var(--serif);letter-spacing:.42em;padding-left:.4em;text-transform:uppercase;color:var(--goldl);margin-bottom:10px}
+.sc .h{font-family:var(--script);font-weight:400;font-size:clamp(3rem,13vw,5.4rem);line-height:1;text-shadow:0 4px 28px rgba(0,0,0,.55);overflow-wrap:anywhere}
 .sc .h .amp{font-family:var(--script);font-weight:400;color:var(--goldl);padding:0 .08em}
 .sc .l{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,5.2vw,1.65rem);line-height:1.4;margin-top:10px;text-shadow:0 2px 14px rgba(0,0,0,.75)}
 .sc .f{font:400 12px var(--sans);letter-spacing:.14em;margin-top:12px;color:#f0dcaa;line-height:1.8;text-transform:uppercase}
 .sc .w{display:inline-block;opacity:0;transform:translate3d(0,14px,0);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--wd)}
 .sc.txt .w{opacity:1;transform:none}
-.sc.in{animation:stFade 1.5s ease forwards}
+.sc.top .shade{background:linear-gradient(180deg,rgba(26,11,14,.8) 0%,rgba(26,11,14,.64) 32%,rgba(26,11,14,.2) 54%,rgba(26,11,14,0) 70%,rgba(26,11,14,.5) 100%)}
+.sc.sin{animation:stFade 1.5s ease forwards}
 @keyframes stFade{from{opacity:0}to{opacity:1}}
 .sc.leave{animation:stLeave 1.4s ease forwards}
 @keyframes stLeave{from{opacity:1}to{opacity:0}}
@@ -340,7 +343,7 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,9vw,50px);line-
 .st-bars i{flex:1;height:2px;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden}
 .st-bars i b{display:block;height:100%;width:100%;background:var(--goldl);transform:scaleX(0);transform-origin:left}
 .st-top{position:absolute;top:calc(22px + env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:8}
-.st-top .lab{font:500 10px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#f3e3bd;opacity:.9}
+.st-top .lab{visibility:hidden;font:500 10px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#f3e3bd;opacity:.9}
 #skip{font:500 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#f3e3bd;background:rgba(0,0,0,.28);border:1px solid rgba(230,209,164,.6);border-radius:30px;padding:.7em 1.15em;min-height:36px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .st-hint{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:400 9.5px var(--sans);letter-spacing:.26em;color:rgba(243,227,189,.62);z-index:8;text-transform:uppercase}
 #story.paused .st-hint:after{content:" · tạm dừng"}
@@ -350,10 +353,8 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,9vw,50px);line-
 .sc .cdm{display:flex;gap:16px;justify-content:center;margin-top:14px}
 .sc .cdm b{display:block;font:500 1.7rem var(--serif);line-height:1}
 .sc .cdm span{font:400 9px var(--sans);letter-spacing:.22em;color:var(--goldl);text-transform:uppercase}
-.sc .fg{object-fit:cover;object-position:50% 42%}
-@media (min-aspect-ratio:9/16){#story{left:50%;right:auto;width:56.25vh;margin-left:-28.125vh;outline:100vmax solid #1a0b0e}}
-.sc .h.nm{font-size:min(9.4vw,5.2vh,3.8rem);white-space:nowrap}
-@media (min-width:900px){.sc .cap{bottom:9%}}
+.sc .h.nm{font-size:min(5.4rem,calc(min(100vw,66.7vh) * .112));white-space:nowrap}
+.sc.end .h.nm{font-size:min(5.4rem,calc(min(100vw,66.7vh) * .108))}
 @media (prefers-reduced-motion:reduce){.sc.live .fg{animation:none}}
 
 /* ============ WISHES ============ */
@@ -701,13 +702,13 @@ if(location.hash==='#mo'){opened=true;gate.classList.add('gone');setTimeout(reve
 window.__openNow=()=>{opened=true;gate.classList.add('gone');reveal()};
 // ===== STORY: full-screen photo story right after the card opens =====
 const SC=[
- {c:'Chương I',img:'hero',h:'Gặp gỡ',l:['Giữa muôn vạn người,','ta tìm thấy nhau.']},
- {c:'Chương II',img:'g03',h:'Thương nhau',l:['Yêu là dịu dàng,','là bình yên mỗi ngày có nhau.']},
- {c:'Chương III',img:'g02',l:['Một cái nắm tay,','một ánh nhìn — đủ nói điều chưa nói.']},
- {c:'Chương IV',img:'g09',h:'Niềm vui',l:['Có nhau, ngày nào','cũng thành ngày vui.']},
- {c:'Chương V',img:'g07',h:'Lời hứa',l:['Một lời hứa,','cùng đi thật xa.']},
- {c:'Chú rể',img:'groom',h:'Đoàn Đức Tuyên',f:['Con ông Đoàn Đức Chuyên','& bà Vũ Thị Phượng']},
- {c:'Cô dâu',img:'bride',h:'Nguyễn Thị Thu Nga',f:['Con ông Nguyễn Văn Sơn']},
+ {c:'Chương I · Gặp gỡ',top:1,img:'hero',h:'Gặp gỡ',l:['Giữa muôn vạn người,','ta tìm thấy nhau.']},
+ {c:'Chương II · Thương nhau',top:1,img:'g03',h:'Thương nhau',l:['Yêu là dịu dàng,','là bình yên mỗi ngày có nhau.']},
+ {c:'Chương III · Nắm tay',top:1,img:'g02',h:'Nắm tay',l:['Một cái nắm tay,','một ánh nhìn — đủ nói điều chưa nói.']},
+ {c:'Chương IV · Niềm vui',top:1,img:'g09',h:'Niềm vui',l:['Có nhau, ngày nào','cũng thành ngày vui.']},
+ {c:'Chương V · Lời hứa',top:1,img:'g07',h:'Lời hứa',l:['Một lời hứa,','cùng đi thật xa.']},
+ {c:'Chú rể',long:1,img:'groom',h:'Đoàn Đức Tuyên',f:['Con ông Đoàn Đức Chuyên','& bà Vũ Thị Phượng']},
+ {c:'Cô dâu',long:1,img:'bride',h:'Nguyễn Thị Thu Nga',f:['Con ông Nguyễn Văn Sơn']},
  {c:'Chương VI',img:'g11',h:'Ngày vui',l:['Niềm vui được nhân lên','khi có người thương ở bên.'],f:['Lễ thành hôn · 11:00 · 26.12.2026','Quán Đá, Nam Trực, Ninh Bình'],d:7500},
  {c:'Lời mời',img:'end',end:1,d:9000}
 ];
@@ -716,7 +717,7 @@ SC.forEach(()=>stBars.insertAdjacentHTML('beforeend','<i><b></b></i>'));
 const sPreC={};function sPre(i){if(i<0||i>=SC.length)return null;if(!sPreC[i]){const im=new Image();im.decoding='async';im.src='img/'+SC[i].img+'.webp';sPreC[i]=(im.decode?im.decode():new Promise(r=>{im.onload=r})).catch(()=>{});sPreC[i].im=im}return sPreC[i]}
 let si=-1,sEl=null,sT0=0,sDur=0,sPaused=false,sPauseAt=0,sRaf=0,sDone=false,sOn=false,sTok=0;
 function sWords(t,base){return t.split(' ').map((w,i)=>`<span class="w${w==='&'?' amp':''}" style="--wd:${(base+i*.12).toFixed(2)}s">${esc(w)}</span>`).join(' ')}
-function sBuild(i){const c=SC[i],el=document.createElement('div');el.className='sc';el.style.setProperty('--d',((c.d||6500)+1600)+'ms');
+function sBuild(i){const c=SC[i],el=document.createElement('div');el.className='sc'+(c.top?' top':'')+(c.end?' end':'');el.style.setProperty('--d',((c.d||6500)+1600)+'ms');
  let t=i?.8:1.1,h='';
  if(c.end){h+=`<div class="chap">${sWords('Trân trọng kính mời',t)}</div>`;t+=.6;
   const nm=guest||'Đức Tuyên & Thu Nga';h+=`<div class="h nm">${sWords(nm,t)}</div>`;t+=nm.split(' ').length*.12+.4;
@@ -724,7 +725,7 @@ function sBuild(i){const c=SC[i],el=document.createElement('div');el.className='
   h+=`<div class="w" style="--wd:${t}s"><button class="go2 p" id="sopen" type="button">Xem thiệp mời ›</button><button class="go2" id="sgift" type="button">Mừng cưới</button></div>`;
  }else{
   h+=`<div class="chap">${sWords(c.c,t)}</div>`;t+=.4;
-  if(c.h){h+=`<div class="h">${sWords(c.h,t)}</div>`;t+=c.h.split(' ').length*.12+.5}
+  if(c.h){h+=`<div class="h${c.long?' nm':''}">${sWords(c.h,t)}</div>`;t+=c.h.split(' ').length*.12+.5}
   (c.l||[]).forEach(x=>{h+=`<div class="l">${sWords(x,t)}</div>`;t+=x.split(' ').length*.12+.25});
   (c.f||[]).forEach(x=>{h+=`<div class="f">${sWords(x,t)}</div>`;t+=.35});
  }
@@ -734,9 +735,9 @@ function sShow(i){if(sDone)return;if(i<0)i=0;if(i>=SC.length){endStory();return}
  const p=sPre(i),tok=++sTok;if(p&&!p.ok){si=i;sT0=performance.now();sDur=1e9;Promise.race([p,new Promise(r=>setTimeout(r,800))]).then(()=>{p.ok=1;if(tok===sTok)sShow2(i)});return}sShow2(i)}
 function sShow2(i){
  const c=SC[i],old=sEl;si=i;sEl=sBuild(i);stage.appendChild(sEl);[1,2].forEach(k=>{const q=sPre(i+k);q&&q.then(()=>q.ok=1)});
- void sEl.offsetWidth;sEl.classList.add('in','live');setTimeout(()=>sEl&&sEl.classList.add('txt'),60);
+ void sEl.offsetWidth;sEl.classList.add('sin','live');setTimeout(()=>sEl&&sEl.classList.add('txt'),60);
  stage.querySelectorAll('.sc.leave').forEach(x=>x.remove());
- if(old){old.classList.remove('in');old.classList.add('leave');setTimeout(()=>old.remove(),1300)}
+ if(old){old.classList.remove('sin');old.classList.add('leave');setTimeout(()=>old.remove(),1300)}
  [...stBars.children].forEach((b,j)=>b.firstChild.style.transform=`scaleX(${j<i?1:0})`);
  sDur=(c.d||6500)+(i===0?1000:0);sT0=performance.now();sPaused=false;story.classList.remove('paused');
  if(c.end){$('#sopen').onclick=e=>{e.stopPropagation();endStory()};$('#sgift').onclick=e=>{e.stopPropagation();endStory(true);setTimeout(()=>{$('#mung').scrollIntoView({block:'start',behavior:'instant'})},60);setTimeout(()=>{$('#mung').scrollIntoView({block:'start',behavior:'instant'});openGift()},1500)}}
