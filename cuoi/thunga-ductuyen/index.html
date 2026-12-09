@@ -42,7 +42,6 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,9vw,50px);line-
 .end .qt{margin-top:16px;color:rgba(255,248,236,.96);text-shadow:0 1px 14px rgba(20,10,8,.65),0 0 2px rgba(20,10,8,.35)}
 .head .qt{margin-top:12px}
 .fam .head{margin-bottom:52px}
-.person .n{text-wrap:balance}
 .sec{position:relative;padding:96px 24px}
 .in{max-width:1040px;margin:0 auto}
 .rv{opacity:0;transform:translateY(18px);transition:opacity 1.4s ease,transform 1.4s var(--ease)}
@@ -171,12 +170,13 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,9vw,50px);line-
 .fams .sep{height:1px;width:64px;margin:0 auto;background:var(--goldl)}
 .announce{text-align:center;margin:56px auto 36px;max-width:520px;font-family:var(--serif);font-style:italic;font-size:21px;color:var(--muted)}
 .couple{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin:0 auto;align-items:stretch}
-.person{text-align:center;display:flex;flex-direction:column}
+.person{text-align:center;display:flex;flex-direction:column;min-width:0}
 .arch{position:relative;aspect-ratio:2/3;border-radius:999px 999px 6px 6px;overflow:hidden;background:var(--ivory);box-shadow:0 18px 40px -22px rgba(60,30,20,.45)}
 .arch img{width:100%;height:100%;object-fit:cover}
 .arch:after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.55);border-radius:999px 999px 3px 3px;pointer-events:none}
 .person .r{margin-top:18px}
-.person .n{font-family:var(--serif);font-size:clamp(21px,5.6vw,28px);font-weight:500;line-height:1.25;margin-top:4px;min-height:2.5em}
+.person .n{font-family:var(--serif);font-size:clamp(21px,5.6vw,28px);font-weight:500;line-height:1.25;margin-top:4px;min-height:2.5em;white-space:nowrap}
+@media (max-width:759px){.person .n{font-size:clamp(14px,calc((100vw - 64px) / 16.9),28px)}}
 
 /* ============ INVITE (wine) ============ */
 .inv{background:radial-gradient(120% 80% at 50% 0%,#6a2830 0%,var(--wine) 45%,var(--wine2) 100%);color:#f3e6cf;text-align:center;overflow:hidden}
@@ -224,23 +224,6 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,9vw,50px);line-
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.75) sepia(.12)}
 .map .ph2{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--muted)}
 
-/* ============ FILM: gliding photo strips ============ */
-.film{position:relative;padding:92px 0 84px;background:#efe6d8;overflow:hidden}
-.film:before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(120,90,60,.03) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,90,60,.025) 0 1px,transparent 1px 3px)}
-.film .head{margin-bottom:38px;padding:0 24px}
-.reel{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);user-select:none;-webkit-user-select:none}
-.reel.drag{cursor:grabbing}
-.reel+.reel{margin-top:14px}
-.track{display:flex;gap:14px;width:max-content;will-change:transform;backface-visibility:hidden}
-.track figure{flex:none;height:var(--h);aspect-ratio:2/3;border-radius:4px;overflow:hidden;background:#e2d6c3;box-shadow:0 18px 30px -22px rgba(70,40,20,.6);position:relative}
-.track figure:after{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.45);border-radius:2px;pointer-events:none}
-.track img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
-.reel.r1{--h:330px}.reel.r2{--h:200px}
-.film .hint{text-align:center;margin-top:26px;font-size:11px;letter-spacing:.22em;color:var(--muted);padding:0 24px}
-@media (min-width:900px){.film{padding:130px 0 110px}.reel.r1{--h:440px}.reel.r2{--h:270px}.track{gap:18px}.reel+.reel{margin-top:18px}}
-
-/* ============ ALBUM ============ */
-.alb{background:var(--ivory)}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:1040px;margin:0 auto}
 .gal button{position:relative;display:block;overflow:hidden;border-radius:6px;aspect-ratio:2/3;background:#e7dccb}
 .gal button.w{grid-column:span 2;aspect-ratio:4/5}
@@ -258,13 +241,13 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,9vw,50px);line-
 .gift{--gs:1;background:var(--mist);text-align:center;overflow:hidden}
 .gift .lead{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--muted);max-width:440px;margin:0 auto}
 /* ============ GIFT: isometric 3D box ============ */
-.gstage{--s:1;--dx:50px;--hc:400px;--ho:572px;position:relative;width:100vw;margin:18px 0 0 calc(50% - 50vw);height:calc(var(--hc) * var(--s));cursor:pointer;transition:height 1.3s cubic-bezier(.5,0,.2,1) .35s;-webkit-tap-highlight-color:transparent}
+.gstage{--s:1;--dx:50px;--hc:400px;--ho:700px;position:relative;width:100vw;margin:18px 0 0 calc(50% - 50vw);height:calc(var(--hc) * var(--s));cursor:pointer;transition:height 1.3s cubic-bezier(.5,0,.2,1) .35s;-webkit-tap-highlight-color:transparent}
 .gift.open .gstage{height:calc(var(--ho) * var(--s))}
 .art{position:absolute;left:50%;bottom:0;width:390px;height:570px;transform-origin:50% 100%;transform:translateX(calc(-50% + var(--dx))) scale(var(--s));transition:transform 1.3s cubic-bezier(.5,0,.2,1) .35s}
 .art svg{position:absolute;left:-85px;top:-90px;width:560px;height:760px;overflow:visible}
 .gb{z-index:1}.gf{z-index:3}
 .gb,.gf{pointer-events:none}
-.gclip{position:absolute;left:0;top:0;width:390px;height:570px;z-index:2;overflow:hidden;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 71.1%,71.1% 71.1%,33.3% 86%,4.5% 74.6%,0 74.6%)}
+.gclip{position:absolute;left:0;top:-170px;width:390px;height:740px;z-index:2;overflow:hidden;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 77.7%,71.1% 77.7%,33.3% 89.2%,4.5% 80.4%,0 80.4%)}
 .gclip .gcard{pointer-events:auto}
 .light{opacity:0;transition:opacity .9s ease .8s}
 .gift.open .light{opacity:1}
@@ -285,7 +268,6 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,9vw,50px);line-
  88%{transform:translate(56px,-44px) rotate(9deg) scale(.76);animation-timing-function:ease-out}
  100%{transform:translate(52px,-42px) rotate(8deg) scale(.75);visibility:visible}
 }
-}
 /* bow */
 .bowg .bl,.bowg .bt,.bowg .bk{transform-box:fill-box}
 .bowg .bl.a{transform-origin:100% 90%}.bowg .bl.b{transform-origin:0% 90%}
@@ -294,6 +276,8 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,9vw,50px);line-
 .gift.open .bowg .bt{animation:tails .8s ease both .1s}
 .gift.open .bowg .bk{animation:knot .6s ease both .15s}
 .gift.open .bowg{animation:bowOff .01s both 1.2s}
+.gift.open svg.gf .lidg{animation:lidA 1.3s both .4s,lidOff .01s both 1.8s}
+@keyframes lidOff{to{visibility:hidden}}
 @keyframes bowOff{to{visibility:hidden}}
 @keyframes loopA{0%{transform:none;opacity:1}40%{transform:rotate(-18deg) translate(-6px,-10px) scale(1.04)}100%{transform:rotate(-70deg) translate(-40px,70px) scale(.7);opacity:0}}
 @keyframes loopB{0%{transform:none;opacity:1}40%{transform:rotate(18deg) translate(6px,-10px) scale(1.04)}100%{transform:rotate(70deg) translate(40px,70px) scale(.7);opacity:0}}
@@ -302,21 +286,26 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,9vw,50px);line-
 .gift:not(.open) .bowg{animation:breathe 4.2s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:none}50%{transform:translateY(-3px)}}
 /* card */
-.gcard{position:absolute;left:27px;top:20px;width:240px;height:280px;background:#fff;border-radius:18px;padding:16px 16px 12px;text-align:center;box-shadow:0 30px 50px -26px rgba(40,30,30,.55),0 0 0 1px #e9e2d6;font-family:var(--serif);color:#2c2522;opacity:0;transform:translateY(250px) scale(.9);transform-origin:50% 100%}
+.gcard{position:absolute;left:15px;top:74px;width:264px;height:384px;background:linear-gradient(180deg,#fffdf9 0%,#fbf6ee 100%);border-radius:20px;padding:18px 18px 16px;text-align:center;box-shadow:0 30px 50px -26px rgba(40,30,30,.55),0 0 0 1px #e6dccb,inset 0 0 0 5px #fffdf9,inset 0 0 0 6px #eadfcb;font-family:var(--serif);color:#2c2522;opacity:0;transform:translateY(382px) scale(.9);transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center}
 .gift.open .gcard{animation:cardrise 1.15s both 1.3s}
 @keyframes cardrise{
- 0%{opacity:0;transform:translateY(250px) scale(.9);animation-timing-function:cubic-bezier(.4,0,.3,1)}
+ 0%{opacity:0;transform:translateY(382px) scale(.9);animation-timing-function:cubic-bezier(.4,0,.3,1)}
  18%{opacity:1}
  70%{opacity:1;transform:translateY(-12px) scale(1.01);animation-timing-function:cubic-bezier(.3,.6,.3,1)}
  100%{opacity:1;transform:translateY(0) scale(1)}
 }
-.bank{font-size:11px;letter-spacing:.28em;color:#5d7887;text-transform:uppercase;font-family:sans-serif;font-weight:500}
-.qr{width:136px;height:136px;margin:10px auto;border-radius:10px;border:1px solid #eee;padding:6px}
-.qr img{width:100%;height:100%;image-rendering:pixelated}
-.own{font-size:20px;font-weight:600;letter-spacing:.04em}
-.stk{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;font-size:16px;letter-spacing:.06em;font-family:sans-serif;white-space:nowrap}
-.stk button{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);border:1px solid var(--goldl);border-radius:999px;padding:6px 10px;background:#fff;white-space:nowrap}
-.role{font-size:12px;color:var(--muted);margin-top:6px;font-family:sans-serif}
+.glab{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--terra);margin-top:2px}
+.bank{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.16em;padding-left:.16em;color:#3d5a6b;text-transform:uppercase;line-height:1.15;margin-top:5px}
+.gdiv{display:flex;align-items:center;justify-content:center;gap:8px;width:120px;margin:9px auto 0}
+.gdiv:before,.gdiv:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--goldl))}
+.gdiv:after{background:linear-gradient(90deg,var(--goldl),transparent)}
+.gdiv i{width:5px;height:5px;background:var(--gold);transform:rotate(45deg);opacity:.85}
+.qr{width:128px;height:128px;margin:9px auto 0;border-radius:12px;border:1px solid #eadfcb;background:#fff;padding:7px;box-shadow:0 6px 16px -12px rgba(60,40,30,.5)}
+.qr img{width:100%;height:100%;image-rendering:pixelated;display:block}
+.own{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.02em;line-height:1.2;margin-top:11px;color:#3a2a26}
+.stk{margin-top:2px;font-family:var(--serif);font-size:25px;font-weight:500;letter-spacing:.12em;padding-left:.12em;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;color:#2c2522;white-space:nowrap;line-height:1.2}
+.gcard #copyStk{margin-top:11px;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.16em;padding:9px 18px 9px calc(18px + .16em);text-transform:uppercase;color:var(--wine);border:1px solid var(--gold);border-radius:999px;background:rgba(255,255,255,.6);white-space:nowrap;cursor:pointer;transition:background .3s,color .3s}
+.gcard #copyStk:hover{background:var(--wine);color:#fff}
 .ghint{position:relative;z-index:4;margin-top:calc(-62px * var(--gs,1));font-family:var(--serif);font-style:italic;font-size:18px;color:var(--muted);transition:opacity .5s}
 .gift.open .ghint{opacity:0;height:0;margin:0}
 .noanim *{animation-delay:0s!important;animation-duration:.01s!important;transition:none!important}
@@ -561,13 +550,6 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,9vw,50px);line-
  </div>
 </section>
 
-<section class="film" id="phim" aria-label="Thước phim ảnh cưới">
- <div class="head rv"><div class="eyebrow">Thước phim</div><h2>Bên nhau</h2><div class="orn"><svg class="xi"><use href="#xi"/></svg></div><p class="qt">Đi cùng nhau qua bao mùa,<br>ngày nào cũng là một thước phim đẹp.</p></div>
- <div class="reel r1" data-speed="30"><div class="track"></div></div>
- <div class="reel r2" data-speed="-20"><div class="track"></div></div>
- <p class="hint">Chạm giữ để dừng · vuốt ngang để xem</p>
-</section>
-
 <section class="sec sch" id="lich">
  <div class="in">
   <div class="head rv"><div class="eyebrow">Lịch trình</div><h2>Ngày chung đôi</h2><div class="orn"><svg class="xi"><use href="#xi"/></svg></div><p class="qt">Ba khoảnh khắc nhỏ<br>cho một chặng đường rất dài về sau.</p></div>
@@ -613,11 +595,13 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,9vw,50px);line-
  <linearGradient id="g3beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient>
 </defs><g class="gsh"><ellipse cx="232.3" cy="505.0" rx="210" ry="28" fill="#2a1a14" opacity=".15"/></g><g class="innerw"><polygon points="102.4,515.0 249.6,430.0 249.6,325.0 102.4,410.0" fill="#3a1118" /><polygon points="362.2,495.0 249.6,430.0 249.6,325.0 362.2,390.0" fill="#45161f" /><polygon points="215.0,580.0 362.2,495.0 249.6,430.0 102.4,515.0" fill="#55202a" /></g><g class="light"><ellipse cx="232.3" cy="400.0" rx="140" ry="80" fill="url(#g3glow)"/></g><g class="lidg2"><polygon points="215.0,482.0 90.3,410.0 90.3,386.0 215.0,458.0" fill="url(#g3ff)" /><polygon points="215.0,482.0 90.3,410.0 90.3,386.0 215.0,458.0" fill="url(#g3stars)" /><polygon points="162.2,451.5 143.1,440.5 143.1,416.5 162.2,427.5" fill="url(#g3gf)" /><polygon points="215.0,482.0 374.3,390.0 374.3,366.0 215.0,458.0" fill="url(#g3fs)" /><polygon points="215.0,482.0 374.3,390.0 374.3,366.0 215.0,458.0" fill="url(#g3stars)" /><polygon points="285.1,441.5 304.2,430.5 304.2,406.5 285.1,417.5" fill="url(#g3gs)" /><polygon points="215.0,458.0 374.3,366.0 249.6,294.0 90.3,386.0" fill="url(#g3ltop)" /><polygon points="215.0,458.0 374.3,366.0 249.6,294.0 90.3,386.0" fill="url(#g3stars)" /><polygon points="285.1,417.5 304.2,406.5 179.5,334.5 160.4,345.5" fill="url(#g3gf)" /><polygon points="162.2,427.5 321.5,335.5 302.5,324.5 143.1,416.5" fill="url(#g3gs)" /></g></svg>
    <div class="gclip"><div class="gcard" id="gout">
+    <div class="glab">Mừng cưới chú rể</div>
     <div class="bank">Vietcombank</div>
+    <div class="gdiv" aria-hidden="true"><i></i></div>
     <div class="qr"><img src="img/qr.png" alt="Mã VietQR tài khoản Vietcombank của Đoàn Đức Tuyên" width="444" height="444" loading="lazy"></div>
-    <div class="own">DOAN DUC TUYEN</div>
-    <div class="stk"><span id="stk">1043470613</span><button type="button" id="copyStk">Sao chép</button></div>
-    <div class="role">Chú rể · Đoàn Đức Tuyên</div>
+    <div class="own">Đoàn Đức Tuyên</div>
+    <div class="stk"><span id="stk">1043 470 613</span></div>
+    <button type="button" id="copyStk">Sao chép số tài khoản</button>
    </div>
    </div>
    <svg class="gf" viewBox="0 0 560 760" aria-hidden="true"><polygon points="215.0,580.0 102.4,515.0 102.4,410.0 215.0,475.0" fill="url(#g3ff)" /><polygon points="215.0,580.0 102.4,515.0 102.4,410.0 215.0,475.0" fill="url(#g3stars)" /><polygon points="168.2,553.0 149.2,542.0 149.2,437.0 168.2,448.0" fill="url(#g3gf)" /><polygon points="215.0,580.0 362.2,495.0 362.2,390.0 215.0,475.0" fill="url(#g3fs)" /><polygon points="215.0,580.0 362.2,495.0 362.2,390.0 215.0,475.0" fill="url(#g3stars)" /><polygon points="279.1,543.0 298.1,532.0 298.1,427.0 279.1,438.0" fill="url(#g3gs)" /><g class="lidg"><polygon points="215.0,482.0 90.3,410.0 90.3,386.0 215.0,458.0" fill="url(#g3ff)" /><polygon points="215.0,482.0 90.3,410.0 90.3,386.0 215.0,458.0" fill="url(#g3stars)" /><polygon points="162.2,451.5 143.1,440.5 143.1,416.5 162.2,427.5" fill="url(#g3gf)" /><polygon points="215.0,482.0 374.3,390.0 374.3,366.0 215.0,458.0" fill="url(#g3fs)" /><polygon points="215.0,482.0 374.3,390.0 374.3,366.0 215.0,458.0" fill="url(#g3stars)" /><polygon points="285.1,441.5 304.2,430.5 304.2,406.5 285.1,417.5" fill="url(#g3gs)" /><polygon points="215.0,458.0 374.3,366.0 249.6,294.0 90.3,386.0" fill="url(#g3ltop)" /><polygon points="215.0,458.0 374.3,366.0 249.6,294.0 90.3,386.0" fill="url(#g3stars)" /><polygon points="285.1,417.5 304.2,406.5 179.5,334.5 160.4,345.5" fill="url(#g3gf)" /><polygon points="162.2,427.5 321.5,335.5 302.5,324.5 143.1,416.5" fill="url(#g3gs)" /></g><g class="bowg"><g transform="translate(232.3 376.0) rotate(-6)"><path class="bt a" d="M-6 -6 L-40 44 L-24 40 L-16 52 L-2 -2 Z" fill="url(#g3gs)" stroke="#9c7838" stroke-width=".6"/><path class="bt b" d="M6 -6 L40 44 L24 40 L16 52 L2 -2 Z" fill="url(#g3gs)" stroke="#9c7838" stroke-width=".6"/><path class="bl a" d="M0 -4 C-20 -50 -86 -52 -84 -18 C-82 12 -30 16 0 2 Z" fill="url(#g3gold)" stroke="#9c7838" stroke-width=".8"/><path class="bl b" d="M0 -4 C20 -50 86 -52 84 -18 C82 12 30 16 0 2 Z" fill="url(#g3gold)" stroke="#9c7838" stroke-width=".8"/><path d="M-6 -6 C-26 -34 -62 -36 -66 -20" fill="none" stroke="#8a6a30" stroke-opacity=".45" stroke-width="1.2"/><path d="M6 -6 C26 -34 62 -36 66 -20" fill="none" stroke="#8a6a30" stroke-opacity=".45" stroke-width="1.2"/><rect class="bk" x="-9" y="-15" width="18" height="20" rx="6" fill="url(#g3gold)" stroke="#9c7838" stroke-width=".8"/></g></g></svg>
@@ -811,7 +795,7 @@ const asBtn=$('#autos');
 const AS_SPEED=innerWidth<700?30:36; // px per second
 let asOn=false,asRaf=0,asLast=0,asPos=0,asV=0,asAuto=true,asHolds=[],asHoldUntil=0,asDone=false;
 function asUI(){asBtn.classList.toggle('on',asOn);asBtn.setAttribute('aria-pressed',String(asOn));asBtn.setAttribute('aria-label',asOn?'Dừng tự cuộn':'Tiếp tục tự cuộn')}
-function asCalcHolds(){asHolds=[...document.querySelectorAll('.sec .head,.film .head')].map(h=>h.getBoundingClientRect().top+scrollY-innerHeight*.16)}
+function asCalcHolds(){asHolds=[...document.querySelectorAll('.sec .head')].map(h=>h.getBoundingClientRect().top+scrollY-innerHeight*.16)}
 function setAS(on){cancelAnimationFrame(asRaf);asRaf=0;asOn=on;asUI();if(on){asPos=scrollY;asLast=0;asV=0;asHoldUntil=0;asCalcHolds();asRaf=requestAnimationFrame(asStep)}}
 function asStep(t){if(!asOn)return;if(!asLast)asLast=t;const dt=Math.min(64,t-asLast);asLast=t;
  if(lb.classList.contains('on')){setAS(false);return}
@@ -850,31 +834,8 @@ function openGift(){if(gsec.classList.contains('open'))return;gb.classList.add('
 gb.onclick=openGift;gb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}};
 
 
-// film: two gliding photo strips (pause on touch/hover, drag to scrub, tap to view)
-const F1=['3472','2788','3523','3234','4274','2918','3441','3106','4380','2620'],F2=['3267','2647','3834','3136','4289','3166','3457','3247','3484','3495'];
-const reels=[...document.querySelectorAll('.reel')].map((el,ri)=>{const list=ri?F2:F1;return{el,tr:el.querySelector('.track'),list,sp:parseFloat(el.dataset.speed),x:0,half:0,hold:false,hov:false,drag:false,built:false,resume:0}});
-function buildReel(R){if(R.built)return;R.built=true;R.tr.innerHTML=R.list.concat(R.list).map((n,i)=>`<figure data-n="${n}"><img src="img/film/${n}.webp" alt="" decoding="async" width="667" height="1000" draggable="false"></figure>`).join('');measure(R);if(R.sp<0)R.x=-R.half}
-function measure(R){const f=R.tr.children;if(!f.length)return;const n=R.list.length;R.half=f[n].offsetLeft-f[0].offsetLeft}
-addEventListener('resize',()=>reels.forEach(R=>{if(R.built){const p=R.half?R.x/R.half:0;measure(R);R.x=p*R.half}}));
-let fRun=false,fLast=0;
-function fLoop(t){if(!fRun)return;const dt=Math.min(50,t-(fLast||t));fLast=t;
- for(const R of reels){if(!R.half)continue;const paused=R.hold||R.hov||R.drag||t<R.resume;if(!paused)R.x-=R.sp*dt/1000;
-  while(R.x<=-R.half)R.x+=R.half;while(R.x>0)R.x-=R.half;R.tr.style.transform=`translate3d(${R.x.toFixed(2)}px,0,0)`}
- requestAnimationFrame(fLoop)}
-const fio=new IntersectionObserver(es=>{const vis=es[0].isIntersecting;reels.forEach(buildReel);if(vis&&!fRun){fRun=true;fLast=0;requestAnimationFrame(fLoop)}else if(!vis)fRun=false},{rootMargin:'600px 0px'});
-fio.observe($('#phim'));
-reels.forEach(R=>{let sx=0,sy=0,lx=0,moved=false,id=null;
- R.el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')R.hov=true});
- R.el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')R.hov=false});
- R.el.addEventListener('pointerdown',e=>{id=e.pointerId;sx=lx=e.clientX;sy=e.clientY;moved=false;R.hold=true});
- R.el.addEventListener('pointermove',e=>{if(e.pointerId!==id||!R.hold)return;const dx=e.clientX-lx;if(!moved&&Math.abs(e.clientX-sx)>6&&Math.abs(e.clientX-sx)>Math.abs(e.clientY-sy)){moved=true;R.drag=true;R.el.classList.add('drag');try{R.el.setPointerCapture(id)}catch(_){}}if(moved){R.x+=dx}lx=e.clientX});
- const end=e=>{if(e.pointerId!==id)return;id=null;const was=moved;R.hold=false;R.drag=false;R.el.classList.remove('drag');R.resume=performance.now()+1400;
-  if(!was&&e.type==='pointerup'){const f=e.target.closest&&e.target.closest('figure');if(f){const n=f.dataset.n;openLb(R.list.map(x=>'img/film/'+x+'.webp'),R.list.indexOf(n))}}};
- R.el.addEventListener('pointerup',end);R.el.addEventListener('pointercancel',end);
-});
-
 // floating rsvp hides near wishes / footer
-const rs=$('#rsvp');const ro=new IntersectionObserver(es=>{es.forEach(e=>{e.target._v=e.isIntersecting});rs.classList.toggle('hide',[...ws].some(x=>x._v));$('#autos').classList.toggle('hide',!!ws[3]._v)},{threshold:.05});const ws=[$('#loichuc'),$('#top'),$('#phim'),$('#mung')];ws.forEach(x=>ro.observe(x));
+const rs=$('#rsvp');const ro=new IntersectionObserver(es=>{es.forEach(e=>{e.target._v=e.isIntersecting});rs.classList.toggle('hide',[...ws].some(x=>x._v));$('#autos').classList.toggle('hide',!!ws[2]._v)},{threshold:.05});const ws=[$('#loichuc'),$('#top'),$('#mung')];ws.forEach(x=>ro.observe(x));
 
 // wishes: server per site key, localStorage fallback + resend on reload
 const SITE='tn-dt',WAPI='https://autogen-testcase.duckdns.org/wishes',K='tn-dt-wishes';
