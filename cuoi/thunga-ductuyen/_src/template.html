@@ -814,7 +814,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv').forEach(e=>io.observe(e));
 
 // calendar
-(function(){const g=$('#calg');let h='';['T2','T3','T4','T5','T6','T7','CN'].forEach(d=>h+='<b>'+d+'</b>');const first=(new Date(2026,11,1).getDay()+6)%7;for(let i=0;i<first;i++)h+='<span></span>';for(let d=1;d<=31;d++)h+='<span'+(d===27?' class="x" aria-label="Ngày cưới 26"':'')+'>'+d+'</span>';g.innerHTML=h})();
+(function(){const g=$('#calg');let h='';['T2','T3','T4','T5','T6','T7','CN'].forEach(d=>h+='<b>'+d+'</b>');const first=(new Date(2026,11,1).getDay()+6)%7;for(let i=0;i<first;i++)h+='<span></span>';for(let d=1;d<=31;d++)h+='<span'+(d===27?' class="x" aria-label="Ngày cưới 27"':'')+'>'+d+'</span>';g.innerHTML=h})();
 // countdown
 const T=Date.parse('2026-12-27T11:00:00+07:00');
 function tick(){let s=Math.max(0,Math.floor((T-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const p=n=>String(n).padStart(2,'0');$('#cdD').textContent=d;$('#cdH').textContent=p(Math.floor(s/3600));$('#cdM').textContent=p(Math.floor(s%3600/60));$('#cdS').textContent=p(s%60)}
