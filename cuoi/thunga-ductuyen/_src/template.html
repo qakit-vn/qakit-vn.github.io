@@ -759,7 +759,7 @@ function sBuild(i){const c=SC[i],el=document.createElement('div');el.className='
  let t=i?.8:1.1,h='';
  if(c.end){h+=`<div class="chap">${sWords('Trân trọng kính mời',t)}</div>`;t+=.6;
   const nm=guest||'Đức Tuyên & Thu Nga';h+=`<div class="h nm">${sWords(nm,t)}</div>`;t+=nm.split(' ').length*.12+.4;
-  h+=`<div class="l">${sWords(guest?'đến dự lễ thành hôn của Đức Tuyên & Thu Nga':'Sự hiện diện của bạn là món quà quý giá nhất.',t)}</div>`;t+=.9;
+  h+=`<div class="l">${guest?sWords('đến dự lễ thành hôn của',t)+'<br><span style="white-space:nowrap">'+sWords('Đức Tuyên & Thu Nga',t+.72)+'</span>':sWords('Sự hiện diện của bạn là món quà quý giá nhất.',t)}</div>`;t+=.9;
   h+=`<div class="w" style="--wd:${t}s"><button class="go2 p" id="sopen" type="button">Xem thiệp mời ›</button><button class="go2" id="sgift" type="button">Mừng cưới</button></div>`;
  }else{
   h+=`<div class="chap">${sWords(c.c,t)}</div>`;t+=.4;
