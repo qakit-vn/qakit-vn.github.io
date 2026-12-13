@@ -646,7 +646,7 @@ html.lite #fx,html.lite #sfx{display:none}
  </div>
  <div class="duo">
   <div class="por rv"><div class="a"><img src="img/p9895t.webp" alt="Cô dâu {{S1}}" loading="lazy"></div><h3>{{N1}}</h3><p>Cô dâu</p><p class="saint">{{S1}}</p></div>
-  <div class="por rv d2"><div class="a"><img src="img/groomt.webp" alt="Chú rể {{S2}}" loading="lazy" style="object-position:50% 30%"></div><h3>{{N2}}</h3><p>Chú rể</p><p class="saint">{{S2}}</p></div>
+  <div class="por rv d2"><div class="a"><img src="img/groom0594t.webp" alt="Chú rể {{S2}}" loading="lazy" style="object-position:50% 30%"></div><h3>{{N2}}</h3><p>Chú rể</p><p class="saint">{{S2}}</p></div>
  </div>
 </section>
 
@@ -660,7 +660,19 @@ html.lite #fx,html.lite #sfx{display:none}
 <section class="wrap" id="le">
  <div class="title rv"><div class="caps">Lịch trình</div><h2>Sự kiện</h2><div class="orn"><svg><use href="#crossI"/></svg></div></div>
  <div class="events">
-  <article class="ev rv">
+  <article class="ev rv d1">
+   <svg class="glass" viewBox="-200 -200 400 400" data-rose></svg>
+   <svg class="ic"><use href="#lilyI"/></svg>
+   <h3>Lễ Ăn Hỏi</h3>
+   <div class="when"><div class="t">7:30</div><div class="day">02</div><div class="m">Tháng 01<br>2027</div></div>
+   <div class="lunar">Thứ Bảy · nhằm ngày 25/11 năm Bính Ngọ</div>
+   <div class="place"><b>Tư gia nhà gái</b>{{BG_DC_EV}}</div>
+   <div class="acts">
+    <a class="b2 f" target="_blank" rel="noopener" href="{{GMAP}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Chỉ đường</a>
+    <a class="b2" target="_blank" rel="noopener" href="{{ACAL}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Lưu vào lịch</a>
+   </div>
+  </article>
+  <article class="ev rv d2">
    <svg class="glass" viewBox="-200 -200 400 400" data-rose></svg>
    <svg class="ic"><use href="#churchI"/></svg>
    <h3>Thánh Lễ Hôn Phối</h3>
@@ -672,16 +684,28 @@ html.lite #fx,html.lite #sfx{display:none}
     <a class="b2" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{MCAL_T}}&amp;dates=20270102T020000Z/20270102T033000Z&amp;location=Nh%C3%A0%20th%E1%BB%9D%20Gi%C3%A1o%20x%E1%BB%A9%20L%C3%A3%20%C4%90i%E1%BB%81n&amp;details=%7B%7BBASE%7D%7D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Lưu vào lịch</a>
    </div>
   </article>
-  <article class="ev rv d2">
+  <article class="ev rv d1">
    <svg class="glass" viewBox="-200 -200 400 400" data-rose></svg>
    <svg class="ic"><use href="#cupI"/></svg>
-   <h3>Tiệc Cưới</h3>
+   <h3>Khai Tiệc</h3>
    <div class="when"><div class="t">10:30</div><div class="day">02</div><div class="m">Tháng 01<br>2027</div></div>
    <div class="lunar">Thứ Bảy · nhằm ngày 25/11 năm Bính Ngọ</div>
-   <div class="place"><b>Tư gia nhà gái</b>{{BG_DC}}</div>
+   <div class="place"><b>Tư gia nhà gái</b>{{BG_DC_EV}}</div>
    <div class="acts">
     <a class="b2 f" target="_blank" rel="noopener" href="{{GMAP}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Chỉ đường</a>
     <a class="b2" target="_blank" rel="noopener" href="{{GCAL}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Lưu vào lịch</a>
+   </div>
+  </article>
+  <article class="ev rv d2">
+   <svg class="glass" viewBox="-200 -200 400 400" data-rose></svg>
+   <svg class="ic"><use href="#ringsI"/></svg>
+   <h3>Lễ Vu Quy</h3>
+   <div class="when"><div class="t">7:30</div><div class="day">03</div><div class="m">Tháng 01<br>2027</div></div>
+   <div class="lunar">Chủ Nhật · nhằm ngày 26/11 năm Bính Ngọ</div>
+   <div class="place"><b>Tư gia nhà gái</b>{{BG_DC_EV}}</div>
+   <div class="acts">
+    <a class="b2 f" target="_blank" rel="noopener" href="{{GMAP}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Chỉ đường</a>
+    <a class="b2" target="_blank" rel="noopener" href="{{VCAL}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Lưu vào lịch</a>
    </div>
   </article>
  </div>
@@ -738,7 +762,7 @@ html.lite #fx,html.lite #sfx{display:none}
  <div class="names script rv fit"><span class="gold">{{N1}}</span><span class="amp">&amp;</span><span class="gold">{{N2}}</span></div>
  <div class="verse rv"><p>Tình yêu không bao giờ mất được.</p><cite class="caps">1 Cô-rin-tô 13, 8</cite></div>
  <p class="rv" style="color:var(--muted);font-style:italic">Rất hân hạnh được đón tiếp quý khách.</p>
-<p style="margin-top:40px;font-size:.72rem;color:#a89a82;line-height:1.6">Nhạc: Sớm</p>
+<p style="margin-top:40px;font-size:.72rem;color:#a89a82;line-height:1.6">Nhạc: Một đời</p>
 </footer>
 
 <div id="lb"><button class="x" aria-label="Đóng">×</button><button class="p" aria-label="Trước">‹</button><img alt=""><button class="n" aria-label="Sau">›</button><div class="c"></div></div>
@@ -789,7 +813,7 @@ function loop(t){if(run){cx.clearRect(0,0,W,H);for(const q of P){q.y+=q.vy;q.ph+
 requestAnimationFrame(loop);
 
 // music: plain <audio>, started synchronously in the first tap
-const TR=['audio/bg.mp3'],TRM=['audio/bg.m4a'];let AC=null,GN=null,SRC=null,BUF=null,mOn=false,ti=0,ldP=null,offT;
+const TR=['audio/motdoi.mp3'],TRM=['audio/motdoi.m4a'];let AC=null,GN=null,SRC=null,BUF=null,mOn=false,ti=0,ldP=null,offT;
 const PRE=TR.map((u,i)=>true?null:fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>null));
 function getAB(i){if(!PRE[i])PRE[i]=fetch(TR[i]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>null);return PRE[i]}
 function dec(ab){return new Promise((res,rej)=>{try{const p=AC.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)}catch(e){rej(e)}})}
@@ -868,7 +892,7 @@ const SC=[
  {c:'II',t:'Thương nhau',img:'p0482',tr:'iris',l:['“Đức mến thì nhẫn nại, hiền hậu,','tha thứ tất cả, hy vọng tất cả.”'],f:['1 CÔ-RIN-TÔ 13']},
  {c:'III',t:'Lời hứa',img:'p9234',tr:'zoom',h:'Lời hứa',l:['Một chiếc nhẫn, một lời thề:','yêu thương và chung thủy','trọn cả cuộc đời.'],kb:[0,0,1.05,0,0,1.25],fx:5,swell:1,d:8500},
  {c:'IV',t:'Cô dâu',img:'p9895',tr:'arch',chap:'Cô dâu',h:'{{S1}}',f:['Con ông {{BG_BO}}','& bà {{BG_ME}}'],kb:[0,3,1.12,0,-1,1.02],fx:2},
- {c:'IV',t:'Chú rể',img:'p0485',tr:'arch',chap:'Chú rể',h:'{{S2}}',f:['Con ông {{BT_BO}}','& bà {{BT_ME}}'],kb:[0,3,1.12,0,-1,1.02],fx:2,nocard:1},
+ {c:'IV',t:'Chú rể',img:'p0594',tr:'arch',chap:'Chú rể',h:'{{S2}}',f:['Con ông {{BT_BO}}','& bà {{BT_ME}}'],kb:[0,3,1.12,0,-1,1.02],fx:2,nocard:1},
  {c:'V',t:'Trước nhan Thiên Chúa',img:'p9896',tr:'glass',h:'Trước nhan Chúa',l:['“Sự gì Thiên Chúa đã phối hợp,','loài người không được phân ly.”'],f:['THÁNH LỄ HÔN PHỐI','9:00 · 02.01.2027 · GIÁO XỨ LÃ ĐIỀN'],kb:[0,-2,1.16,0,2,1.04],fx:4,d:8500},
  {c:'VI',t:'Ngày vui',img:'p9897',tr:'flare',h:'Ngày vui',l:['Niềm vui được nhân lên','khi có những người thương ở bên.'],f:['TIỆC CƯỚI · 10:30 · 02.01.2027','TƯ GIA NHÀ GÁI'],kb:[-2,0,1.06,2,0,1.15],fx:3},
  {c:'VII',t:'Lời mời',img:'p0559',tr:'blur',chap:'Trân trọng kính mời',h:'{{N1}} & {{N2}}',l:['Sự hiện diện của bạn là','món quà quý giá nhất.'],cd:1,end:1,kb:[0,2,1.15,0,-2,1.03],fx:3,d:9000}

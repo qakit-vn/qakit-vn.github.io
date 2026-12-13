@@ -19,13 +19,16 @@ rep={
  'N1':first['N'],'N2':second['N'],'S1':first['S'],'S2':second['S'],
  'BG_BO':'Đoàn Hữu Giáp','BG_ME':'Tô Thị Thêu','BT_BO':'Nguyễn Văn Quý','BT_ME':'Nguyễn Thị Nga',
  'BG_DC':BG_DC.replace('Vị Khê','Vị&nbsp;Khê').replace('Lã Điền','Lã&nbsp;Điền').replace('Ninh Bình','Ninh&nbsp;Bình'),'BT_DC':BT_DC.replace('Đông Xá','Đông&nbsp;Xá').replace('Đông Hưng','Đông&nbsp;Hưng').replace('Hưng Yên','Hưng&nbsp;Yên'),
+ 'BG_DC_EV':BG_DC.replace('Vị Khê','Vị&nbsp;Khê').replace('Lã Điền','Lã&nbsp;Điền').replace('tỉnh Ninh Bình','<span style="white-space:nowrap">tỉnh Ninh&nbsp;Bình</span>'),
  'BASE':BASE,'URL':BASE,
  'GMAP':maps(BG_DC),
  'MCAL_T':q('Thánh Lễ Hôn Phối '+first['N']+' & '+second['N']),
- 'GCAL':cal('Tiệc cưới '+first['N']+' & '+second['N'],'20270102T033000Z','20270102T063000Z','Tư gia nhà gái, '+BG_DC),
+ 'ACAL':cal('Lễ Ăn Hỏi '+first['N']+' & '+second['N'],'20270102T003000Z','20270102T020000Z','Tư gia nhà gái, '+BG_DC),
+ 'VCAL':cal('Lễ Vu Quy '+first['N']+' & '+second['N'],'20270103T003000Z','20270103T020000Z','Tư gia nhà gái, '+BG_DC),
+ 'GCAL':cal('Khai tiệc '+first['N']+' & '+second['N'],'20270102T033000Z','20270102T063000Z','Tư gia nhà gái, '+BG_DC),
 }
 s=open(os.path.join(H,'template.html'),encoding='utf-8').read()
-for k,v in rep.items(): s=s.replace('{{'+k+'}}',v.replace('&','&amp;') if k in ('GMAP','GCAL','MCAL_T') else v)
+for k,v in rep.items(): s=s.replace('{{'+k+'}}',v.replace('&','&amp;') if k in ('GMAP','GCAL','MCAL_T','ACAL','VCAL') else v)
 s=s.replace('%7B%7BBASE%7D%7D',q(BASE,safe=''))
 assert '{{' not in s, [s[i:i+30] for i in range(len(s)) if s.startswith('{{',i)][:5]
 open(os.path.join(OUT,'index.html'),'w',encoding='utf-8',newline='\n').write(s)
