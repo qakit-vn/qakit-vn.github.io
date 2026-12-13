@@ -359,7 +359,7 @@ body.ready .hero .h:nth-child(2){transition-delay:.3s}body.ready .hero .h:nth-ch
 .sc .h{font-family:"Ephesis";font-size:clamp(3rem,13vw,5.4rem);line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .sc .l{font-family:"Cormorant Garamond";font-style:italic;font-size:clamp(1.2rem,5vw,1.6rem);line-height:1.45;margin-top:12px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .sc .f{font-family:"Playfair Display";letter-spacing:.18em;font-size:clamp(.8rem,3.4vw,1rem);margin-top:14px;color:#f0dcaa;line-height:1.8}
-.sc .w{display:inline-block;opacity:0;transform:translate3d(0,14px,0);transition:opacity 1.6s ease,transform 1.7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--wd)}
+.sc .w{display:inline-block;opacity:0;transform:translate3d(0,14px,0);transition:opacity 2.1s ease,transform 2.2s cubic-bezier(.2,.8,.2,1);transition-delay:var(--wd)}
 .sc.txt .w{opacity:1;transform:none}
 /* title card */
 .tc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#f6e7c4;background:radial-gradient(ellipse at center,rgba(14,10,6,.35),rgba(14,10,6,.85));opacity:0;pointer-events:none}
@@ -424,7 +424,7 @@ body.ready .hero .h:nth-child(2){transition-delay:.3s}body.ready .hero .h:nth-ch
 @keyframes sOut{from{opacity:1}to{opacity:0}}
 .sc.leave .cap{opacity:0;transition:opacity .25s ease}
 .sc .cap{z-index:2}
-.sc .w{transform:translate3d(0,10px,0);transition:opacity 1.5s ease,transform 1.6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--wd)}
+.sc .w{transform:translate3d(0,10px,0);transition:opacity 1.95s ease,transform 2.1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--wd)}
 .sc .tc{display:none}
 #flare,#glass{display:none}
 .st-top .lab{visibility:hidden}
@@ -534,7 +534,7 @@ body.ready .hero .h:nth-child(2){transition-delay:.3s}body.ready .hero .h:nth-ch
 html.lite .sc{contain:none}html.lite .sc.live{will-change:auto}
 html.lite .sc .fg{will-change:auto;backface-visibility:visible;animation:none!important}
 html.lite .sc .bg{will-change:auto}
-html.lite .sc .w{transform:none;transition:opacity .8s ease;transition-delay:calc(var(--wd) * .7)}
+html.lite .sc .w{transform:none;transition:opacity 1.05s ease;transition-delay:calc(var(--wd) * .7)}
 html.lite .sc.enter,html.lite .sc.leave{animation-duration:.6s}
 html.lite #skip,html.lite .go2,html.lite #music,html.lite #autos,html.lite .gate-ui,html.lite .btn,html.lite .cdg div{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.lite .dleaf,html.lite .cam,html.lite .dimg,html.lite .dinside img{will-change:auto}
@@ -894,18 +894,20 @@ function sSrc(n){return LITE?'img/m-'+n+'.webp':'img/'+n+'.webp'}
 function sImgErr(im){const n=im.getAttribute('data-n');if(!im.__s){im.__s=1;im.src='img/m-'+n+'.webp'}else if(im.__s===1){im.__s=2;im.src='img/m-'+n+'.jpg'}}
 const pre={};function preload(i){if(i<0||i>=SC.length)return null;if(!pre[i]){const im=new Image();im.decoding='async';im.src=sSrc(SC[i].img);const ib=new Image();ib.src='img/sb-'+SC[i].img+'.webp';pre[i]=(im.decode?im.decode():new Promise(r=>{im.onload=r})).catch(()=>{});pre[i].im=im}return pre[i]}
 let si=-1,sEl=null,sT0=0,sDur=0,sPaused=false,sPauseAt=0,sRaf,sDone=false;
-function words(txt,base){return txt.split(' ').map((w,i)=>`<span class="w" style="--wd:${(base+i*.2).toFixed(2)}s">${w}</span>`).join(' ')}
+function words(txt,base){return txt.split(' ').map((w,i)=>`<span class="w" style="--wd:${(base+i*.26).toFixed(2)}s">${w}</span>`).join(' ')}
 function build(i){const c=SC[i],el=document.createElement('div');el.className='sc'+(c.k?' '+c.k:'');const k=c.kb||[0,0,1.05,0,0,1.15];
  el.style.cssText=`--d:${(c.d||7000)+1600}ms;--x0:${k[0]}%;--y0:${k[1]}%;--s0:${k[2]};--x1:${k[3]}%;--y1:${k[4]}%;--s1:${k[5]}`;
  const first=false;const tb=i===0?.5:.9;let t=tb,h='';
- if(c.chap){h+=`<div class="chap">${words(c.chap,t)}</div>`;t+=.67}else{h+=`<div class="chap">${words('Chương '+c.c+' · '+c.t,t)}</div>`;t+=.67}
- if(c.h){h+=`<div class="h${c.h.includes("&")?" fit":""}">${words(c.h,t)}</div>`;t+=c.h.split(' ').length*.2+.83}
- (c.l||[]).forEach(x=>{h+=`<div class="l">${words(x,t)}</div>`;t+=x.split(' ').length*.2+.42});
- (c.f||[]).forEach(x=>{h+=`<div class="f">${words(x,t)}</div>`;t+=.58});
- if(c.cd){h+=`<div class="cdm w" style="--wd:${t}s" id="scd"></div>`;t+=.67}
- if(c.end)h+=`<div class="w" style="--wd:${t+.5}s"><button class="btn go2" id="sopen">Xem thiệp mời ›</button> <button class="btn go2" id="sgift">Mừng cưới 🎁</button></div>`;
+ if(c.chap){h+=`<div class="chap">${words(c.chap,t)}</div>`;t+=.87}else{h+=`<div class="chap">${words('Chương '+c.c+' · '+c.t,t)}</div>`;t+=.87}
+ if(c.h){h+=`<div class="h${c.h.includes("&")?" fit":""}">${words(c.h,t)}</div>`;t+=c.h.split(' ').length*.26+1.08}
+ (c.l||[]).forEach(x=>{h+=`<div class="l">${words(x,t)}</div>`;t+=x.split(' ').length*.26+.55});
+ (c.f||[]).forEach(x=>{h+=`<div class="f">${words(x,t)}</div>`;t+=.75});
+ if(c.cd){h+=`<div class="cdm w" style="--wd:${t}s" id="scd"></div>`;t+=.87}
+ if(c.end)h+=`<div class="w" style="--wd:${t+.65}s"><button class="btn go2" id="sopen">Xem thiệp mời ›</button> <button class="btn go2" id="sgift">Mừng cưới 🎁</button></div>`;
  el.innerHTML=`<div class="bg" style="background-image:url(img/sb-${c.img}.webp)"></div><img class="fg" src="${sSrc(c.img)}" data-n="${c.img}" alt="" decoding="async" onerror="sImgErr(this)"><div class="shade"></div><div class="cap">${h}</div>`+(first?`<div class="tc"><div><div class="num">${c.c}</div><div class="ln"></div><div class="tt">${c.t}</div></div></div>`:'');
  el._first=first;return el}
+// scene length follows its text: advance shortly after the last word has fully appeared (lite reveals sooner)
+function txtEnd(el){let m=0;el.querySelectorAll('.w').forEach(w=>{const cs=getComputedStyle(w);const dl=parseFloat(cs.transitionDelay)||0;const du=parseFloat(cs.transitionDuration)||0;if(dl+du>m)m=dl+du});return m*1000+60}
 let sTok=0;function show(i){if(i<0)i=0;if(i>=SC.length){endStory();return}
  const p=preload(i),tok=++sTok;if(p&&!p.ok){si=i;sT0=performance.now();sDur=1e9;Promise.race([p,new Promise(r=>setTimeout(r,700))]).then(()=>{p.ok=1;if(tok===sTok)show2(i)});return}show2(i)}
 function show2(i){
@@ -920,7 +922,7 @@ function show2(i){
  sIntensity(Math.min(2,c.fx||1)*.5);
  [...bars.children].forEach((b,j)=>b.firstChild.style.transform=`scaleX(${j<i?1:0})`);
  
- sDur=(c.d||7000)+(sEl._first?1500:0);sT0=performance.now();sPaused=false;story.classList.remove('paused');
+ let tEnd=txtEnd(sEl);sDur=c.end?(c.d||9000):Math.max(tEnd+300,c.swell?6200:0)+(sEl._first?1500:0);sEl.style.setProperty('--d',(sDur+1600)+'ms');sT0=performance.now();sPaused=false;story.classList.remove('paused');
  if(c.end){const so=document.getElementById('sopen');so.onclick=e=>{e.stopPropagation();endStory()};document.getElementById('sgift').onclick=e=>{e.stopPropagation();endStory(false);[1500,1900,2300,2700,3100].forEach(t=>setTimeout(()=>gs.scrollIntoView({block:'start'}),t));setTimeout(openGift,2900)};scdTick()}
 }
 function scdTick(){const el=document.getElementById('scd');if(!el)return;let d=Math.max(0,T-Date.now())/1000;el.innerHTML=[[Math.floor(d/86400),'Ngày'],[Math.floor(d%86400/3600),'Giờ'],[Math.floor(d%3600/60),'Phút'],[Math.floor(d%60),'Giây']].map(x=>`<div><b>${String(x[0]).padStart(2,'0')}</b><span>${x[1]}</span></div>`).join('');if(!sDone)setTimeout(scdTick,1000)}
