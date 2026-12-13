@@ -10,7 +10,7 @@ BRIDE=dict(N='Diệu Thu', S='Maria Diệu Thu')
 GROOM=dict(N='Minh Đức', S='Phê-rô Minh Đức')
 first,second=(BRIDE,GROOM) if NAME_ORDER=='bride' else (GROOM,BRIDE)
 BG_DC='TDP Lã Điền, Phường Vị Khê, tỉnh Ninh Bình'
-BT_DC='Thôn Đông Xá, xã Bắc Đông Hưng, tỉnh Hưng Yên'
+BT_DC='Thôn Đông Xá, xã Bắc Đông Hưng, Tỉnh Hưng Yên'
 def maps(a): return 'https://www.google.com/maps/search/?api=1&query='+q(a)
 def cal(title,start,end,loc):
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+q(title)+'&dates='+start+'/'+end+'&location='+q(loc)+'&details='+q(BASE,safe='')
