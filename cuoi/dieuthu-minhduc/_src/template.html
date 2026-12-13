@@ -751,7 +751,7 @@ html.lite #fx,html.lite #sfx{display:none}
  <div class="names script rv fit"><span class="gold">{{N1}}</span><span class="amp">&amp;</span><span class="gold">{{N2}}</span></div>
  <div class="verse rv"><p>Tình yêu không bao giờ mất được.</p><cite class="caps">1 Cô-rin-tô 13, 8</cite></div>
  <p class="rv" style="color:var(--muted);font-style:italic">Rất hân hạnh được đón tiếp quý khách.</p>
-<p style="margin-top:40px;font-size:.72rem;color:#a89a82;line-height:1.6">Nhạc: Một đời</p>
+<p style="margin-top:40px;font-size:.72rem;color:#a89a82;line-height:1.6">Nhạc: Sớm</p>
 </footer>
 
 <div id="lb"><button class="x" aria-label="Đóng">×</button><button class="p" aria-label="Trước">‹</button><img alt=""><button class="n" aria-label="Sau">›</button><div class="c"></div></div>
@@ -802,7 +802,7 @@ function loop(t){if(run){cx.clearRect(0,0,W,H);for(const q of P){q.y+=q.vy;q.ph+
 requestAnimationFrame(loop);
 
 // music: plain <audio>, started synchronously in the first tap
-const TR=['audio/motdoi.mp3'],TRM=['audio/motdoi.m4a'];let AC=null,GN=null,SRC=null,BUF=null,mOn=false,ti=0,ldP=null,offT;
+const TR=['audio/bg.mp3'],TRM=['audio/bg.m4a'];let AC=null,GN=null,SRC=null,BUF=null,mOn=false,ti=0,ldP=null,offT;
 const PRE=TR.map((u,i)=>true?null:fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>null));
 function getAB(i){if(!PRE[i])PRE[i]=fetch(TR[i]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>null);return PRE[i]}
 function dec(ab){return new Promise((res,rej)=>{try{const p=AC.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)}catch(e){rej(e)}})}
