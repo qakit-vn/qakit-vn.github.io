@@ -23,12 +23,11 @@ rep={
  'BASE':BASE,'URL':BASE,
  'GMAP':maps(BG_DC),
  'MCAL_T':q('Thánh Lễ Hôn Phối '+first['N']+' & '+second['N']),
- 'ACAL':cal('Lễ Ăn Hỏi '+first['N']+' & '+second['N'],'20270102T003000Z','20270102T020000Z','Tư gia nhà gái, '+BG_DC),
  'VCAL':cal('Lễ Vu Quy '+first['N']+' & '+second['N'],'20270103T003000Z','20270103T020000Z','Tư gia nhà gái, '+BG_DC),
  'GCAL':cal('Khai tiệc '+first['N']+' & '+second['N'],'20270102T033000Z','20270102T063000Z','Tư gia nhà gái, '+BG_DC),
 }
 s=open(os.path.join(H,'template.html'),encoding='utf-8').read()
-for k,v in rep.items(): s=s.replace('{{'+k+'}}',v.replace('&','&amp;') if k in ('GMAP','GCAL','MCAL_T','ACAL','VCAL') else v)
+for k,v in rep.items(): s=s.replace('{{'+k+'}}',v.replace('&','&amp;') if k in ('GMAP','GCAL','MCAL_T','VCAL') else v)
 s=s.replace('%7B%7BBASE%7D%7D',q(BASE,safe=''))
 assert '{{' not in s, [s[i:i+30] for i in range(len(s)) if s.startswith('{{',i)][:5]
 open(os.path.join(OUT,'index.html'),'w',encoding='utf-8',newline='\n').write(s)
